@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import Image from 'next/image';
 import { capabilities, experience, projects, toolkitGroups, Project } from '../../lib/portfolio-data';
 import OrbitalScene from '../OrbitalScene';
 
@@ -10,15 +11,16 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <a className="brand" href="#top"><b>MO</b><span>Maya Okafor</span></a>
+      <a className="brand" href="#top"><b>GE</b><span>Goodness Ehimen</span></a>
       <nav className={`desktop-nav ${menuOpen ? 'open' : ''}`} aria-label="Primary navigation">
         {['Work', 'Expertise', 'Experience', 'About', 'Contact'].map((item) => (
           <a href={`#${item.toLowerCase()}`} onClick={closeMenu} key={item}>{item}</a>
         ))}
       </nav>
       <a className="header-cta" href="#contact">Let&apos;s talk <span>↗</span></a>
-      <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle menu" aria-expanded={menuOpen}>
-        Menu <span>☰</span>
+      <button className={`menu-toggle ${menuOpen ? 'is-open' : ''}`} onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle menu" aria-expanded={menuOpen}>
+        <span className="menu-label">Menu</span>
+        <span className="menu-icon" aria-hidden="true"><i /><i /><i /></span>
       </button>
     </header>
   );
@@ -30,7 +32,7 @@ export function HeroSection() {
       <div className="hero-copy">
         <p className="eyebrow"><i /> Available for meaningful problems</p>
         <h1>Many disciplines.<br /><em>One clear mind.</em></h1>
-        <p className="hero-intro">I&apos;m Maya — a multidisciplinary builder translating complex systems into useful, human experiences across technology, infrastructure, and support.</p>
+        <p className="hero-intro">I&apos;m Goodness — a multidisciplinary builder translating complex systems into useful, human experiences across technology, infrastructure, and support.</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#work">Explore selected work <span>↗</span></a>
           <a className="text-link" href="#expertise">See how I think <span>↓</span></a>
@@ -38,6 +40,10 @@ export function HeroSection() {
       </div>
       <div className="hero-visual">
         <OrbitalScene />
+        <div className="hero-profile-card">
+          <div className="hero-profile-photo"><Image src="/pic.png" alt="Goodness Ehimen" fill sizes="150px" /></div>
+          <div className="hero-profile-caption"><span>PROFILE / 01</span><strong>Goodness<br />Ehimen</strong></div>
+        </div>
         <div className="visual-label label-top">01 / 06<br /><small>disciplines in orbit</small></div>
         <div className="visual-label label-bottom">systems thinker<br /><small>lagos · worldwide</small></div>
       </div>
@@ -141,7 +147,7 @@ export function ContactSection() {
     const form = new FormData(event.currentTarget);
     const subject = encodeURIComponent(`Portfolio enquiry from ${form.get('name')}`);
     const body = encodeURIComponent(`${form.get('message')}\n\nReply to: ${form.get('email')}`);
-    window.location.href = `mailto:hello@mayaokafor.dev?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:codezilar@gmail.com?subject=${subject}&body=${body}`;
     setFormStatus('Opening your email client…');
   }
 
@@ -155,7 +161,7 @@ export function ContactSection() {
           <h2>Have a complex<br /><em>thing to untangle?</em></h2>
           <p className="contact-lede">Tell me what you&apos;re working on. I&apos;m interested in thoughtful problems, good people, and the space between disciplines.</p>
           <div className="contact-details">
-            <div><small>Preferred channel</small><a className="contact-email" href="mailto:hello@mayaokafor.dev">hello@mayaokafor.dev <span>↗</span></a></div>
+            <div><small>Preferred channel</small><a className="contact-email" href="mailto:codezilar@gmail.com">codezilar@gmail.com <span>↗</span></a></div>
             <div><small>Typical response</small><strong>Within 1–2 working days</strong></div>
           </div>
         </div>
@@ -176,5 +182,5 @@ export function ContactSection() {
 }
 
 export function SiteFooter() {
-  return <footer><span>© 2024 Maya Okafor</span><span>Made with curiosity ✦</span><a href="#top">Back to top ↑</a></footer>;
+  return <footer><span>© 2026 Goodness Ehimen</span><span>Made with curiosity ✦</span><a href="#top">Back to top ↑</a></footer>;
 }

@@ -9,6 +9,7 @@ import {
   WorkSection,
 } from '../components/portfolio/PortfolioSections';
 import { ScrollProgress } from '../hooks/use-scroll-progress';
+import ScrollReveal from '../components/portfolio/ScrollReveal';
 
 export default function Home() {
   return (
@@ -17,7 +18,7 @@ export default function Home() {
       <ScrollProgress />
       <SiteHeader />
       <main id="top">
-        <HeroSection />
+        <ScrollReveal><HeroSection /></ScrollReveal>
         <div className="marquee-wrap">
           <div className="marquee">
             Software 
@@ -33,11 +34,11 @@ export default function Home() {
             Infrastructure
           </div>
         </div>
-        <AboutSection />
-        <ExpertiseSection />
-        <WorkSection />
-        <ExperienceSection />
-        <ContactSection />
+        <ScrollReveal delay={80}><AboutSection /></ScrollReveal>
+        <ScrollReveal delay={120}><ExpertiseSection /></ScrollReveal>
+        <ScrollReveal delay={140}><WorkSection /></ScrollReveal>
+        <ScrollReveal delay={160}><ExperienceSection /></ScrollReveal>
+        <ScrollReveal delay={180}><ContactSection /></ScrollReveal>
       </main>
       <SiteFooter />
     </>
