@@ -606,6 +606,112 @@ h2{font-size:45px;margin-bottom:25px}
   .scroll-reveal { opacity: 1; transform: none; transition: none; }
 }
 
+/* Keep the experience carousel in one readable flow on narrow screens. */
+@media (max-width: 650px) {
+  .career-carousel {
+    border-radius: 22px;
+  }
+
+  .career-meta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: 7px;
+    min-height: 58px;
+  }
+
+  .career-meta span:last-child {
+    grid-column: 1 / -1;
+    font-size: 7px;
+    letter-spacing: .08em;
+  }
+
+  .career-stage {
+    min-height: 0;
+    padding: 28px 14px 32px;
+    display: block;
+  }
+
+  .career-card {
+    width: 100%;
+    min-height: 0;
+    padding: 22px 20px 24px;
+    box-sizing: border-box;
+  }
+
+  .career-card-top {
+    align-items: flex-start;
+    font-size: 8px;
+  }
+
+  .career-card-top span:last-child {
+    max-width: 48%;
+    line-height: 1.35;
+  }
+
+  .career-card-content {
+    margin-top: 27px;
+  }
+
+  .career-card h3 {
+    margin-top: 8px;
+    font-size: clamp(30px, 10vw, 40px);
+    line-height: .98;
+  }
+
+  .career-card-content > p:not(.career-company) {
+    margin: 16px 0 17px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .career-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .career-tags span {
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+
+  .career-orbit.orbit-a {
+    width: 125%;
+    height: 150px;
+  }
+
+  .career-orbit.orbit-b {
+    width: 280px;
+    height: 280px;
+  }
+
+  .career-radar {
+    transform: translate(120px, -80px) scale(.8);
+  }
+
+  .career-controls {
+    gap: 18px;
+    padding: 14px 18px;
+  }
+
+  .career-controls > button {
+    flex: 0 0 34px;
+  }
+
+  .career-dots {
+    max-width: calc(100% - 100px);
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 380px) {
+  .career-stage { padding-inline: 10px; }
+  .career-card { padding-inline: 16px; }
+  .career-card h3 { font-size: 29px; }
+  .career-card-content > p:not(.career-company) { font-size: 11px; }
+}
+
 /* Sci-fi career carousel */
 .experience-heading { display: flex; justify-content: space-between; align-items: end; gap: 8vw; max-width: 1200px; margin: 0 auto 48px; }
 .experience-heading h2 { margin-bottom: 0; }
@@ -871,6 +977,53 @@ footer { border-top-color: var(--line); }
   body, .contact { background: #ffffff; color: #111; }
   .expertise, .experience { background: #ffffff; }
 }
+
+/* Expertise cards: a consistent information architecture makes each capability
+   readable in a quick scan, while the footer keeps the action and tags together. */
+.expertise-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  padding: 28px;
+  border-radius: 26px;
+  isolation: isolate;
+}
+
+.expertise-card::before {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -72px;
+  top: -72px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .12;
+  transition: transform .5s ease, opacity .35s ease;
+  pointer-events: none;
+}
+
+.expertise-card:hover::before { transform: scale(1.35); opacity: .24; }
+.card-topline { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font: 9px var(--mono); letter-spacing: .1em; }
+.card-topline small { color: currentColor; opacity: .72; font: inherit; }
+.card-topline span { opacity: .58; }
+.card-icon { display: grid; place-items: center; width: 58px; height: 58px; margin: 34px 0 23px; border: 1px solid currentColor; border-radius: 18px; color: currentColor; font-size: 29px; line-height: 1; transition: transform .35s ease, background .35s ease; }
+.expertise-card:hover .card-icon { transform: rotate(-8deg) scale(1.08); background: rgb(255 255 255 / 8%); }
+.card-copy { position: relative; z-index: 1; }
+.expertise-card h3 { margin-bottom: 15px; font-size: 31px; line-height: .94; }
+.expertise-card h3 em { font-family: var(--serif); font-size: .92em; font-weight: 400; letter-spacing: -.05em; }
+.expertise-card p { max-width: 260px; margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.card-footer { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 26px; }
+.card-tags { position: static; display: flex; gap: 6px; flex-wrap: wrap; }
+.card-tags span { padding: 7px 9px; border-color: currentColor; border-radius: 999px; font: 9px var(--mono); }
+.expertise-card > .card-footer > a { position: static; display: grid; flex: 0 0 auto; place-items: center; width: 36px; height: 36px; border: 1px solid currentColor; border-radius: 50%; color: currentColor; font-size: 19px; line-height: 1; transition: background .25s, color .25s, transform .25s; }
+.expertise-card > .card-footer > a:hover { background: var(--paper); color: var(--bg); transform: translate(2px, -2px); }
+
+@media (max-width: 800px) {
+  .expertise-card { min-height: 340px; padding: 24px; }
+  .card-icon { margin-top: 26px; }
+}
+
 
 /* Hero profile card: a contained identity cue that leaves the main artwork intact. */
 .hero-profile-card { position: absolute; z-index: 1; left: 3%; top: 13%; width: 154px; padding: 8px; border: 1px solid rgb(200 241 105 / 35%); border-radius: 18px; background: rgb(17 20 17 / 88%); box-shadow: 0 18px 45px rgb(0 0 0 / 35%), 0 0 30px rgb(200 241 105 / 8%); transform: rotate(-3deg); transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s; }

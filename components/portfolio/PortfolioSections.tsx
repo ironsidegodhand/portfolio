@@ -74,10 +74,16 @@ export function ExpertiseSection() {
       <div className="expertise-grid">
         {capabilities.map((capability, index) => (
           <article className={`expertise-card ${capability.color}`} key={capability.title}>
-            <small>0{index + 1}</small><div className="card-icon">{capability.icon}</div>
-            <h3>{capability.title}<br />{capability.subtitle}</h3><p>{capability.description}</p>
-            <div className="card-tags">{capability.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-            <a href="#work" aria-label={`View ${capability.title} work`}>↗</a>
+            <div className="card-topline"><small>0{index + 1}</small><span>CAPABILITY</span></div>
+            <div className="card-icon" aria-hidden="true">{capability.icon}</div>
+            <div className="card-copy">
+              <h3>{capability.title}<br /><em>{capability.subtitle}</em></h3>
+              <p>{capability.description}</p>
+            </div>
+            <div className="card-footer">
+              <div className="card-tags">{capability.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+              <a href="#work" aria-label={`View ${capability.title} work`} title={`View ${capability.title} work`}>↗</a>
+            </div>
           </article>
         ))}
       </div>
@@ -97,7 +103,7 @@ export function WorkSection() {
 
   return (
     <section id="work" className="work section-pad">
-      <div className="work-heading"><div><div className="section-kicker"><b>03</b><span>Selected work</span></div><h2>Built to be<br /><em>useful.</em></h2></div><p>A few directions explored across products, places, and people. Replace these with your verified case studies.</p></div>
+      <div className="work-heading"><div><div className="section-kicker"><b>03</b><span>Selected work</span></div><h2>Built to be<br /><em>useful.</em></h2></div><p>A small set of product, service, and systems directions — designed around clarity, flow, and the people using them.</p></div>
       <div className="filters">{['all', 'digital', 'systems', 'people'].map((item) => <button className={filter === item ? 'active' : ''} onClick={() => setFilter(item)} key={item}>{item === 'all' ? 'All work' : item}</button>)}</div>
       <div className="project-list">
         {visibleProjects.map((project) => <article className={`project-card ${project.visual === 'dashboard' ? 'featured' : ''}`} key={project.kind}>
