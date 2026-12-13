@@ -773,7 +773,7 @@ h2{font-size:45px;margin-bottom:25px}
 
 @media (max-width: 650px) {
   .experience-heading { display: block; }
-  .experience-heading p { margin-top: -25px; }
+  .experience-heading p { margin-top: 20px; }
   .career-meta { font-size: 7px; padding-inline: 15px; }
   .career-stage { min-height: 430px; }
   .career-card { width: calc(100% - 42px); min-height: 310px; padding: 20px; }
@@ -1199,6 +1199,69 @@ body:before { background: radial-gradient(circle at 76% 10%, #c8f16912, transpar
 .career-orbit { border-color: rgb(200 241 105 / 17%); }.career-orbit.orbit-b { border-color: rgb(164 140 255 / 13%); }.career-radar { background: var(--acid); box-shadow: 0 0 28px 8px rgb(200 241 105 / 45%); }
 .career-card { border-color: rgb(200 241 105 / 35%); background: linear-gradient(145deg, rgb(200 241 105 / 12%), rgb(16 20 16 / 95%) 42%); box-shadow: 0 20px 70px rgb(0 0 0 / 42%), inset 0 0 0 1px rgb(255 255 255 / 4%); }.career-card.customer { border-color: rgb(141 217 237 / 35%); background: linear-gradient(145deg, rgb(141 217 237 / 11%), rgb(16 20 16 / 95%) 42%); }.career-card.operations { border-color: rgb(244 124 74 / 35%); background: linear-gradient(145deg, rgb(244 124 74 / 11%), rgb(16 20 16 / 95%) 42%); }.career-card.civil { border-color: rgb(164 140 255 / 35%); background: linear-gradient(145deg, rgb(164 140 255 / 11%), rgb(16 20 16 / 95%) 42%); }
 .career-card-top { color: var(--acid); }.career-card h3, .career-side-card b { color: var(--paper); }.career-company { color: var(--acid) !important; }.career-card-content>small, .career-card-content>p:not(.career-company), .career-side-card, .career-side-card span { color: var(--muted); }.career-tags span { border-color: rgb(255 255 255 / 16%); color: var(--paper); }.career-side-card { border-color: rgb(255 255 255 / 8%); background: rgb(18 22 18 / 80%); }.career-side-card small { color: var(--acid); }.career-side-card:hover { border-color: rgb(200 241 105 / 45%); }.career-controls>button { border-color: rgb(255 255 255 / 15%); color: var(--paper); }.career-controls>button:hover { border-color: var(--acid); color: var(--acid); }.career-dots button { background: var(--line); }.career-dots button.active { background: var(--acid); }
+
+/* Readability pass: constrain measure and make vertical rhythm predictable. */
+.about-grid p,
+.work-heading > p,
+.project-info p {
+  max-width: 58ch;
+  line-height: 1.8;
+}
+
+.about-grid .lead {
+  max-width: 28ch;
+  line-height: 1.45;
+}
+
+.about-grid > div {
+  display: grid;
+  gap: 18px;
+}
+
+.about-grid > div p,
+.project-info p {
+  margin-bottom: 0;
+}
+
+.work-heading {
+  gap: clamp(30px, 8vw, 110px);
+  margin-bottom: 48px;
+}
+
+.work-heading h2 {
+  margin-bottom: 0;
+}
+
+.project-list {
+  align-items: stretch;
+}
+
+.project-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+  padding: 34px;
+}
+
+.project-info h3 {
+  margin: 16px 0 18px;
+  line-height: .98;
+}
+
+.project-footer {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+@media (max-width: 650px) {
+  .section-pad { padding-block: 80px; }
+  .about-interface { gap: 34px; }
+  .about-grid { gap: 26px; }
+  .work-heading { margin-bottom: 34px; }
+  .project-info { padding: 26px; }
+  .project-info h3 { margin-top: 13px; }
+}
 
 
 @media print {
