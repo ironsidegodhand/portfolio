@@ -54,13 +54,22 @@ export function HeroSection() {
 
 export function AboutSection() {
   return (
-    <section id="about" className="about section-pad split-section">
-      <div className="section-kicker"><b>01</b><span>Context</span></div>
-      <div>
-        <h2>The thread between<br /><em>different worlds.</em></h2>
-        <div className="about-grid">
-          <p className="lead">The best work happens in the overlap — where a technical answer is shaped by the people who have to live with it.</p>
-          <div><p>I move comfortably from writing code to reading a plan set, from mapping a customer journey to troubleshooting the system underneath it.</p><p>Curious by default, rigorous when it matters, I bring structure to ambiguity and momentum to teams.</p></div>
+    <section id="about" className="about section-pad">
+      <div className="about-shell">
+        <div className="about-heading">
+          <div className="section-kicker"><b>01</b><span>System profile</span></div>
+          <div className="about-heading-copy"><span className="system-status"><i /> ONLINE / HUMAN-CENTRED</span><h2>The thread between<br /><em>different worlds.</em></h2></div>
+        </div>
+        <div className="about-interface">
+          <div className="about-grid">
+            <p className="lead">The best work happens in the overlap — where a technical answer is shaped by the people who have to live with it.</p>
+            <div><p>I move comfortably from writing code to reading a plan set, from mapping a customer journey to troubleshooting the system underneath it.</p><p>Curious by default, rigorous when it matters, I bring structure to ambiguity and momentum to teams.</p></div>
+          </div>
+          <aside className="about-readout" aria-label="Design approach readout">
+            <div className="readout-header"><span>DESIGN OPERATING SYSTEM</span><b>MX—01</b></div>
+            <div className="readout-core"><span className="core-mark">✦</span><strong>Clarity<br />through<br />connection</strong></div>
+            <div className="readout-stats"><div><strong>06</strong><span>disciplines</span></div><div><strong>03</strong><span>work modes</span></div><div><strong>∞</strong><span>curiosity</span></div></div>
+          </aside>
         </div>
       </div>
     </section>
@@ -103,12 +112,13 @@ export function WorkSection() {
 
   return (
     <section id="work" className="work section-pad">
-      <div className="work-heading"><div><div className="section-kicker"><b>03</b><span>Selected work</span></div><h2>Built to be<br /><em>useful.</em></h2></div><p>A small set of product, service, and systems directions — designed around clarity, flow, and the people using them.</p></div>
-      <div className="filters">{['all', 'digital', 'systems', 'people'].map((item) => <button className={filter === item ? 'active' : ''} onClick={() => setFilter(item)} key={item}>{item === 'all' ? 'All work' : item}</button>)}</div>
+      <div className="work-heading"><div><div className="section-kicker"><b>03</b><span>Mission archive</span></div><h2>Built to be<br /><em>useful.</em></h2></div><p>A small set of product, service, and systems directions — designed around clarity, flow, and the people using them.</p></div>
+      <div className="work-console-bar"><span><i /> ARCHIVE ACCESS / GRANTED</span><b>{String(visibleProjects.length).padStart(2, '0')} SIGNALS DETECTED</b></div>
+      <div className="filters" aria-label="Filter selected work">{['all', 'digital', 'systems', 'people'].map((item) => <button className={filter === item ? 'active' : ''} onClick={() => setFilter(item)} key={item}>{item === 'all' ? 'All missions' : item}</button>)}</div>
       <div className="project-list">
         {visibleProjects.map((project) => <article className={`project-card ${project.visual === 'dashboard' ? 'featured' : ''}`} key={project.kind}>
-          <div className={`project-visual ${project.visual}`}><ProjectVisual project={project} /></div>
-          <div className="project-info"><small>{project.label}</small><h3>{project.title.map((line) => <span key={line}>{line}<br /></span>)}</h3><p>{project.description}</p><a className="text-link" href="#contact">Read case study <span>↗</span></a></div>
+          <div className={`project-visual ${project.visual}`}><div className="project-hud"><span>NODE / {project.kind.toUpperCase()}</span><b>● LIVE</b></div><ProjectVisual project={project} /><div className="project-corner" /></div>
+          <div className="project-info"><small>{project.label}</small><h3>{project.title.map((line) => <span key={line}>{line}<br /></span>)}</h3><p>{project.description}</p><div className="project-footer"><span className="project-code">ARCHIVE_{project.kind.toUpperCase()}</span><a className="text-link" href="#contact">Read case study <span>↗</span></a></div></div>
         </article>)}
       </div>
     </section>
