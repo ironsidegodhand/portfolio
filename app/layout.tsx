@@ -5,9 +5,9 @@ export const metadata: Metadata = {
   title: 'Goodness Ehimen — Systems with a human edge',
   description: 'A multidisciplinary portfolio across software, infrastructure, design, and support.',
   icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
+    icon: '/pic.png',
+    shortcut: '/pic.png',
+    apple: '/pic.png',
   },
 };
 
