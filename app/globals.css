@@ -733,7 +733,7 @@ h2{font-size:45px;margin-bottom:25px}
 .career-card-content { position: relative; z-index: 1; margin-top: 42px; }
 .career-card-content>small { color: var(--muted); font: 10px var(--mono); }
 .career-card h3 { margin: 9px 0 4px; color: var(--paper); font-size: clamp(28px, 3.4vw, 44px); line-height: .94; letter-spacing: -.07em; }
-.career-company { color: var(--acid) !important; font: 10px var(--mono) !important; text-transform: uppercase; letter-spacing: .06em; }
+.career-company { color: var(--acid) !important; font: 10px var(--mono) !important; text-transform: uppercase; letter-spacing: .06em; margin-top: 1rem !important;}
 .career-card-content>p:not(.career-company) { max-width: 380px; margin: 21px 0 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .career-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .career-tags span { border: 1px solid rgb(255 255 255 / 16%); padding: 6px 8px; color: var(--paper); font: 8px var(--mono); }

@@ -142,8 +142,17 @@ export function ExperienceSection() {
           <div className="career-orbit orbit-a" /><div className="career-orbit orbit-b" /><div className="career-radar" />
           <button className="career-side-card previous" onClick={() => move(-1)} aria-label={`Show previous role: ${adjacentJob(-1).title}`}><small>PREVIOUS NODE</small><span>{adjacentJob(-1).company}</span><b>{adjacentJob(-1).title}</b></button>
           <article className={`career-card ${activeJob.niche}`}>
-            <div className="career-card-top"><span>NODE_{String(activeIndex + 1).padStart(2, '0')}</span><span>{activeJob.signal}</span></div>
-            <div className="career-card-content"><small>{activeJob.time}</small><h3>{activeJob.title}</h3><p className="career-company">{activeJob.company}</p><p>{activeJob.description}</p><div className="career-tags">{activeJob.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div>
+            <div className="career-card-top">
+              <span>NODE_{String(activeIndex + 1).padStart(2, '0')}</span>
+              <span>{activeJob.signal}</span>
+            </div>
+            <div className="career-card-content">
+              <small>{activeJob.time}</small>
+              <h3>{activeJob.title}</h3>
+              <p className="career-company">{activeJob.company}</p>
+              <p>{activeJob.description}</p>
+              <div className="career-tags">{activeJob.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            </div>
             <div className="career-scanline" />
           </article>
           <button className="career-side-card next" onClick={() => move(1)} aria-label={`Show next role: ${adjacentJob(1).title}`}><small>NEXT NODE</small><span>{adjacentJob(1).company}</span><b>{adjacentJob(1).title}</b></button>
